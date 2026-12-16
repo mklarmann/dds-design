@@ -9,7 +9,7 @@ Produces a deviation list, not a restyled file. To fix the deviations, use the d
 
 ## 1. Load the spec
 
-Find `design-system.md`: at the root of the `dds-design` repo, or in the DdS Design project on claude.ai (`claude/design-system.md`). If neither is reachable, stop and ask. All expected values come from the spec; this skill holds only the checks. The spec also overrides templates, `tokens/`, the website's `dds.css` and the old `Guidelines.pdf`.
+Find `design-system.md`: at the root of the `dds-design` repo, or in the DdS Design project on claude.ai (`claude/design-system.md`). If neither is reachable, stop and ask. For a Sentier dataset site, read section 10 too: what it lists is not a deviation. All expected values come from the spec; this skill holds only the checks. The spec also overrides templates, `tokens/`, the website's `dds.css` and the old `Guidelines.pdf`.
 
 ## 2. Extract what the file actually uses
 

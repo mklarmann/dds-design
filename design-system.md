@@ -1,6 +1,6 @@
 # Départ de Sentier — Design System
 
-Version 1.4.0 · 2026-11-27 · Canonical specification. Where any template, `DdS Design Theme.md`, `dds.css` or `Guidelines.pdf` disagrees with this file, this file wins and the conflict is flagged.
+Version 1.5.0 · 2026-12-16 · Canonical specification. Where any template, `DdS Design Theme.md`, `dds.css` or `Guidelines.pdf` disagrees with this file, this file wins and the conflict is flagged.
 
 Character: modern, minimal, clarity-first. Calm earthy palette, one typeface, generous spacing, soft green-tinted shadows, topographic contour texture used sparingly.
 
@@ -22,7 +22,7 @@ Character: modern, minimal, clarity-first. Calm earthy palette, one typeface, ge
 | color-text-muted | #555555 | Secondary text |
 | color-text-on-dark | #FFFFFF (92% for secondary) | Text on dark green |
 
-No other colours. No blues, purples, teals, invented accents, or decorative gradients.
+No other colours. No blues, purples, teals, invented accents, or decorative gradients. The one exception is section 10: a Sentier dataset site's index colour and the three status signals.
 
 ### Contrast (WCAG 2.2 AA, measured)
 
@@ -154,7 +154,22 @@ Rules:
 - Charts: lines and axes at least 3 pt on this canvas (2 pt standard), direct labels, colour never the only carrier.
 - Density: at most 6 bullets or about 40 words per content slide.
 
-## 10. Open items
+## 10. Sentier dataset sites
+
+The Sentier dataset sites are community workspaces for one inventory database each, at present BAFU (`sentier-dev/sentier-bafu`) and AGRIBALYSE (`sentier-dev/sentier-agribalyse`). They are built from one set of shared files, whose source is `sentier-bafu`: `site/style.css`, `scripts/sitebuild/` (with `theme.py` for the index colour) and the list in `site/shared-sets.json`. A further dataset site takes the same files. The reasons are written in `site/README.md` of that repository, under "Why the frame is as it is".
+
+Sections 1 to 6 apply to these sites. The frame below adds to them. When you restyle or review a dataset site, treat this section as part of the spec and not as deviations. Propose any change to the frame as a pull request to `sentier-bafu`, never in one site's copy: a change to a shared file reaches every site that takes it.
+
+| Part | Rule | Reason |
+|---|---|---|
+| Index colour | Each site has one colour of its own (BAFU #3E5C76, AGRIBALYSE #5D4A66). It takes the role of color-primary for a 4 px band over the masthead, the current navigation item, headings, links, buttons, the focus ring and the dark stage. The logo, body text and surfaces keep the palette. A site that sets none uses color-primary. | The sites look alike on purpose, and readers move between them. The index colour is what tells them which database they are on. |
+| Checks on it | The build computes them and refuses a colour that fails. The colour on beige and on white: 4.5:1 or more. White on it: 4.5:1 or more. Text on its dark variant: 7:1 or more. Its hue lies outside 345° to 60°, where the signals are. | Whether a colour can be read is a number, so the build works it out. |
+| Status signals | Amber #B07A1B (text #6F4A00) for waiting, red-brown #8C2F2A for failed, dark green #3C5343 (tint #DCE9E1) for good. They are used only for a status and always come with words. They are the same on every site and are never the index colour. | A status must read the same on every site. A beige tint for "good" no longer reads as good. |
+| Masthead | One row: the logo at 120 px visible width (the on-screen minimum of section 8), the database name with "Community workspace", the navigation and the repository link. Below 68rem the navigation takes a second row and scrolls sideways. | A page opens with what a reader came for. On "Patch and build" that is the replay of the last build, the first thing on the page. A two-row masthead with a 200 px logo (11 Dec 2026) moved every page title 111 px down at 1280 px wide. |
+| Run stage | The replay of a build is a dark stage in the site's dark index colour, with a darker terminal inside. The greys of the stage lean to its colour. | The lines the run printed must read as the run's own. When stage and terminal had the same colour, the terminal no longer stood apart. |
+| Footer | One paragraph that says what the site is and who publishes the data. Then the links, the line that dates the build, the logo credit and Départ de Sentier's address and UID. | The same footer on every site. |
+
+## 11. Open items
 
 - CR-001 implementation: website (`dds.css`), Sentier and conference UIs still use sage link-hover text and white-on-sage buttons; to be updated to section 4.
 - Invoice address window position to be verified against DdS envelopes; QR-bill dimensions to be confirmed against the current SIX style guide.

@@ -12,7 +12,7 @@ Turns any input (Word/PDF/Markdown document, PowerPoint/Google Slides deck, URL 
 All values (colours, fonts, sizes, margins, logo, components) live in `design-system.md`. This skill holds only the procedure, so the spec is the single place to change rules.
 
 1. Find the spec, in this order: `design-system.md` at the root of the `dds-design` repo; the DdS Design project on claude.ai (`claude/design-system.md`, read with the Projects tool). If neither is reachable, stop and ask the user for it. Do not work from memory.
-2. Read the sections for the output type: 1–6 always; 7 for format settings; 8 for A4 documents, invoices, certificates; 9 for slides.
+2. Read the sections for the output type: 1–6 always; 7 for format settings; 8 for A4 documents, invoices, certificates; 9 for slides; 10 for a Sentier dataset site (its index colour, signals, masthead, run stage and footer are spec there, and a change to them is a pull request to `sentier-dev/sentier-bafu`, not a restyle of one site).
 3. Use the assets and templates next to the spec:
    - Logo: `assets/logo/dds-logo-green.png` (project file `Green Logo2x.png`, unmodified) and `assets/logo/dds-logo-white.png`.
    - Slides: `templates/powerpoint/DdS_ppt_template.pptx`.
