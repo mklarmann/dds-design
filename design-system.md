@@ -22,7 +22,7 @@ Character: modern, minimal, clarity-first. Calm earthy palette, one typeface, ge
 | color-text-muted | #555555 | Secondary text |
 | color-text-on-dark | #FFFFFF (92% for secondary) | Text on dark green |
 
-No other colours. No blues, purples, teals, invented accents, or decorative gradients. The one exception is section 10: a Sentier dataset site's index colour and the three status signals.
+No other colours. No blues, purples, teals, invented accents, or decorative gradients. The one exception is section 10: a Sentier site's index colour and the three status signals.
 
 ### Contrast (WCAG 2.2 AA, measured)
 
@@ -154,11 +154,17 @@ Rules:
 - Charts: lines and axes at least 3 pt on this canvas (2 pt standard), direct labels, colour never the only carrier.
 - Density: at most 6 bullets or about 40 words per content slide.
 
-## 10. Sentier dataset sites
+## 10. Sentier sites
 
-The Sentier dataset sites are community workspaces for one inventory database each, at present BAFU (`sentier-dev/sentier-bafu`) and AGRIBALYSE (`sentier-dev/sentier-agribalyse`). They are built from one set of shared files, whose source is `sentier-bafu`: `site/style.css`, `scripts/sitebuild/` (with `theme.py` for the index colour) and the list in `site/shared-sets.json`. A further dataset site takes the same files. The reasons are written in `site/README.md` of that repository, under "Why the frame is as it is".
+The Sentier sites are the community workspaces under `sentier-dev`, such as BAFU (`sentier-dev/sentier-bafu`) and AGRIBALYSE (`sentier-dev/sentier-agribalyse`). Every one of them is built from one shared code, whose source is `sentier-bafu`: `site/style.css`, `scripts/sitebuild/` (with `theme.py` for the index colour) and the other files listed in `site/shared-sets.json`. A new Sentier site takes that code. It does not copy and restyle it. The reasons are written in `site/README.md` of `sentier-bafu`, under "Why the frame is as it is".
 
-Sections 1 to 6 apply to these sites. The frame below adds to them. When you restyle or review a dataset site, treat this section as part of the spec and not as deviations. Propose any change to the frame as a pull request to `sentier-bafu`, never in one site's copy: a change to a shared file reaches every site that takes it.
+**How to tell you are on one.** A repository is a Sentier site if any of these holds:
+
+- it holds `site/shared-sets.json` (the source);
+- it holds `site/shared.json` (a copy of the shared code);
+- its site README says that its style sheet is that of the `sentier-bafu` site.
+
+**What to do there.** Sections 1 to 6 apply. The frame below adds to them: when you restyle or review a Sentier site, treat it as part of the spec, not as deviations. Do not edit a file listed in `site/shared.json`: it is a copy, and the next update overwrites it. Propose any change to the shared code as a pull request to `sentier-bafu`, never as a push to its `main`: a change there reaches every Sentier site.
 
 | Part | Rule | Reason |
 |---|---|---|
