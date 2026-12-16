@@ -174,6 +174,9 @@ The Sentier sites are the community workspaces under `sentier-dev`, such as BAFU
 | Masthead | One row: the logo at 120 px visible width (the on-screen minimum of section 8), the database name with "Community workspace", the navigation and the repository link. Below 68rem the navigation takes a second row and scrolls sideways. | A page opens with what a reader came for. On "Patch and build" that is the replay of the last build, the first thing on the page. A two-row masthead with a 200 px logo (11 Dec 2026) moved every page title 111 px down at 1280 px wide. |
 | Run stage | The replay of a build is a dark stage in the site's dark index colour, with a darker terminal inside. The greys of the stage lean to its colour. | The lines the run printed must read as the run's own. When stage and terminal had the same colour, the terminal no longer stood apart. |
 | Footer | One paragraph that says what the site is and who publishes the data. Then the links, the line that dates the build, the logo credit and Départ de Sentier's address and UID. | The same footer on every site. |
+| Light only | No page follows a dark setting of the reader's system: `color-scheme: light` in the style sheet and on every page. | The index colours, the signals and the frame are checked against one ground, the beige. A dark page would need every check twice, on every site. |
+
+`scripts/check_frame.py` in `sentier-bafu` checks this frame on a built Sentier site, the pages and style sheets a reader receives, and runs in the checks of every Sentier site. When it fails, the frame was lost: put it back rather than loosen the check.
 
 ## 11. Open items
 
